@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* ── shadcn/ui design tokens (Tailwind v4 @theme) ── */
+/* ── Tailwind v4 theme ── */
 @theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -10,8 +10,8 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: oklch(0.967 0.003 264.542);
+  --color-secondary-foreground: oklch(0.21 0.006 285.885);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent-shadcn);
@@ -21,33 +21,62 @@
   --color-border: var(--border-shadcn);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Brand colors */
+  --color-brand-primary: #C0392B;
+  --color-brand-secondary: #E8D5B7;
+  --color-brand-accent: #2ECC71;
+  --color-brand-dark: #1a0a00;
+  --color-brand-muted: #8B4513;
+
+  /* Fonts */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Radius */
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+
+  /* Animations */
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-shimmer: shimmer 2s linear infinite;
+  --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
 }
 
 @keyframes accordion-down {
   from { height: 0; }
   to { height: var(--radix-accordion-content-height); }
 }
-
 @keyframes accordion-up {
   from { height: var(--radix-accordion-content-height); }
   to { height: 0; }
 }
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+@keyframes scroll-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes scroll-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
 
-/* ── Shadcn CSS variables (light) ── */
+/* ── CSS Variables (light) ── */
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.141 0.005 285.823);
@@ -55,10 +84,8 @@
   --card-foreground: oklch(0.141 0.005 285.823);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.141 0.005 285.823);
-  --primary: oklch(0.546 0.245 262.881);
+  --primary: #C0392B;
   --primary-foreground: oklch(0.97 0.014 254.604);
-  --secondary: oklch(0.967 0.003 264.542);
-  --secondary-foreground: oklch(0.21 0.006 285.885);
   --muted: oklch(0.967 0.003 264.542);
   --muted-foreground: oklch(0.552 0.016 285.938);
   --accent-shadcn: oklch(0.967 0.003 264.542);
@@ -67,15 +94,7 @@
   --destructive-foreground: oklch(0.577 0.245 27.325);
   --border-shadcn: oklch(0.92 0.004 286.32);
   --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.546 0.245 262.881);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-primary: oklch(0.546 0.245 262.881);
-  --sidebar-primary-foreground: oklch(0.97 0.014 254.604);
-  --sidebar-accent: oklch(0.967 0.003 264.542);
-  --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.546 0.245 262.881);
+  --ring: #C0392B;
   --radius: 0.5rem;
 }
 
@@ -87,10 +106,6 @@
     --card-foreground: oklch(0.985 0 0);
     --popover: oklch(0.141 0.005 285.823);
     --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.546 0.245 262.881);
-    --primary-foreground: oklch(0.97 0.014 254.604);
-    --secondary: oklch(0.274 0.006 286.033);
-    --secondary-foreground: oklch(0.985 0 0);
     --muted: oklch(0.274 0.006 286.033);
     --muted-foreground: oklch(0.705 0.015 286.067);
     --accent-shadcn: oklch(0.274 0.006 286.033);
@@ -99,48 +114,12 @@
     --destructive-foreground: oklch(0.637 0.237 25.331);
     --border-shadcn: oklch(0.274 0.006 286.033);
     --input: oklch(0.274 0.006 286.033);
-    --ring: oklch(0.546 0.245 262.881);
-    --sidebar: oklch(0.21 0.006 285.885);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.546 0.245 262.881);
-    --sidebar-primary-foreground: oklch(0.97 0.014 254.604);
-    --sidebar-accent: oklch(0.274 0.006 286.033);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(0.274 0.006 286.033);
-    --sidebar-ring: oklch(0.546 0.245 262.881);
     color-scheme: dark;
   }
-
-  /* ── Custom brand vars (dark) ── */
-  :root {
-    --bg: #121212;
-    --bg-card: #1e1e1e;
-    --ink: #f0f0f0;
-    --ink-muted: #a0a0a0;
-    --border: #2a2a2a;
-  }
 }
-
-/* ── Custom brand vars (for existing components) ── */
-:root {
-  --accent: #c4502a;
-  --accent-light: #e36b42;
-  --accent-dark: #a03a1e;
-  --bg: #faf8f5;
-  --bg-card: #ffffff;
-  --ink: #1a1a1a;
-  --ink-muted: #6b6b6b;
-  --border: #e8e3dd;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: 'Playfair Display', Georgia, serif;
-}
-
-
 
 /* ── Base styles ── */
-*, *::before, *::after {
-  box-sizing: border-box;
-}
+*, *::before, *::after { box-sizing: border-box; }
 
 html {
   scroll-behavior: smooth;
@@ -149,23 +128,9 @@ html {
 
 body {
   font-family: var(--font-body);
-  background: var(--bg);
-  color: var(--ink);
-  transition: background 0.3s, color 0.3s;
+  background: var(--background);
+  color: var(--foreground);
   -webkit-font-smoothing: antialiased;
 }
 
-/* Shimmer animation */
-@keyframes shimmer {
-  0% { background-position: -200% center; }
-  100% { background-position: 200% center; }
-}
-
-.btn-shimmer {
-  background: linear-gradient(110deg, var(--accent) 30%, var(--accent-light) 50%, var(--accent) 70%);
-  background-size: 200% auto;
-  animation: shimmer 3s ease-in-out infinite;
-}
-
-/* Scrollbar */
 ::-webkit-scrollbar { display: none; }
