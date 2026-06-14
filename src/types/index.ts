@@ -28,6 +28,7 @@ export interface MenuItem {
   price: string;
   image: string;
   badge?: string;
+  isNew?: boolean;
 }
 
 export interface TestimonialEntry {
@@ -36,6 +37,7 @@ export interface TestimonialEntry {
   text: string;
   rating: number;
   source: string;
+  date?: string;
 }
 
 export interface GalleryImage {
@@ -47,8 +49,8 @@ export interface GalleryImage {
 export interface SocialLinks {
   instagram: string;
   facebook: string;
-  tripadvisor: string;
-  google: string;
+  tripadvisor?: string;
+  google?: string;
 }
 
 export interface BusinessConfig {
@@ -61,6 +63,7 @@ export interface BusinessConfig {
   heroImage: string;
   heroImageWide: string;
   phone: string;
+  whatsapp: string;
   email: string;
   address: string;
   mapsUrl: string;
@@ -77,6 +80,3 @@ export interface BusinessConfig {
   socialLinks: SocialLinks;
   parkingInfo: string;
 }
-
-export type HeroVariant = 'A' | 'B' | 'C';
-export type HeaderVariant = 'normal' | 'dock' | 'floating';
