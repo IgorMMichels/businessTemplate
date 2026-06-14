@@ -1,82 +1,89 @@
-import { motion } from 'framer-motion';
 import { ScrollReveal } from '../shared/ScrollReveal';
-import { ArrowRight } from '../shared/Icons';
 import { useCountUp } from '../../hooks/useCountUp';
+import { staggerContainer, fadeUp, floatAnim } from '../../lib/motion-variants';
+import { motion } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
 import type { BusinessConfig } from '../../types';
 
-export function About({ cfg }: { cfg: BusinessConfig }) {
-  const [ref1, count1, started1] = useCountUp(cfg.stats[0].value);
-  const [ref2, count2, started2] = useCountUp(cfg.stats[1].value);
-  const [ref3, count3, started3] = useCountUp(cfg.stats[2].value);
+const STATS = [
+  { target: 10, suffix: '+', label: 'Anos de Experiência' },
+  { target: 50, suffix: '+', label: 'Pratos no Cardápio' },
+  { target: 10, suffix: 'K+', label: 'Clientes Felizes' },
+];
 
+function StatItem({ target, suffix, label }: { target: number; suffix: string; label: string }) {
+  const { count, ref } = useCountUp(target, 2000, suffix);
   return (
-    <section id="about" className="py-20 md:py-28" style={{ background: 'var(--bg-card)' }}>
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col md:flex-row gap-12 md:gap-20 items-center">
-          {/* Left: stacked images */}
-          <ScrollReveal direction="left" className="flex-1">
-            <div className="relative">
-              <motion.img
-                src={cfg.galleryImages[1].src}
-                alt="Preparando pizza"
-                className="w-full rounded-3xl object-cover shadow-lg"
-                style={{ aspectRatio: '4/3', minHeight: '300px' }}
-                whileHover={{ scale: 1.02 }}
-                transition={{ duration: 0.4 }}
-              />
-              <div className="absolute -bottom-6 -right-6 w-44 h-44 rounded-3xl overflow-hidden shadow-lg border-4 hidden md:block" style={{ borderColor: 'var(--bg-card)' }}>
-                <img src={cfg.galleryImages[2].src} alt="Massa" className="w-full h-full object-cover" />
-              </div>
-              <div className="absolute -top-4 -left-4 w-24 h-24 rounded-2xl -z-10 opacity-20" style={{ background: 'var(--accent)' }} />
-            </div>
+    <div ref={ref} className="text-center md:text-left">
+      <div className="font-display text-4xl md:text-5xl font-black text-brand-primary">{count}</div>
+      <div className="text-sm text-zinc-500">{label}</div>
+    </div>
+  );
+}
+
+export function About({ cfg }: { cfg: BusinessConfig }) {
+  return (
+    <section id="about" className="py-24 bg-white">
+      <div className="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+        {/* Image Stack */}
+        <ScrollReveal variant="slideInLeft" className="relative aspect-[4/5]">
+          <div className="relative h-full">
+            <img
+              src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&h=750&fit=crop&q=80"
+              alt="Interior do La Napoli"
+              className="w-full h-full object-cover rounded-2xl"
+              loading="lazy"
+            />
+            {/* Floating stat card */}
+            <motion.div
+              variants={floatAnim}
+              initial="hidden"
+              animate="animate"
+              className="absolute bottom-12 -left-6 bg-white rounded-2xl shadow-2xl p-5 w-44"
+            >
+              <span className="text-2xl">🏆</span>
+              <div className="font-display font-bold text-2xl text-brand-primary mt-1">{cfg.established} — {new Date().getFullYear()}</div>
+              <div className="text-sm text-zinc-500">de história</div>
+            </motion.div>
+          </div>
+        </ScrollReveal>
+
+        {/* Content */}
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+        >
+          <ScrollReveal variant="slideInRight">
+            <span className="text-brand-primary text-sm font-semibold tracking-[0.2em] uppercase">Nossa História</span>
           </ScrollReveal>
 
-          {/* Right: story */}
-          <ScrollReveal direction="right" className="flex-1">
-            <div>
-              <p className="text-sm font-medium tracking-[0.2em] uppercase mb-3" style={{ color: 'var(--accent)' }}>Nossa História</p>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-6" style={{ fontFamily: 'var(--font-display)', color: 'var(--ink)' }}>
-                Onde Tradição Encontra Paixão
-              </h2>
-              <div className="space-y-4 text-base leading-relaxed" style={{ color: 'var(--ink-muted)' }}>
-                <p>A Bella Napoli nasceu de um sonho simples — trazer o calor e o sabor de Nápoles para o nosso bairro. Nossa fundadora, Nonna Rosa, trouxe as receitas de sua avó através do Atlântico em uma mala de couro gasta pelo tempo.</p>
-                <p>Cada prato conta uma história. Os tomates são San Marzano, importados do solo vulcânico do Monte Vesúvio. A mussarela é feita à mão diariamente. A massa? Preparada fresca toda manhã antes do sol nascer sobre a Mulberry Street.</p>
-              </div>
+          <motion.h2 variants={fadeUp} className="font-display text-4xl md:text-5xl font-bold text-zinc-900 leading-tight mt-3">
+            Da Nápoles para Sua Mesa
+          </motion.h2>
 
-              {/* Stats */}
-              <div className="flex flex-wrap gap-8 mt-10 pt-8" style={{ borderTop: '1px solid var(--border)' }}>
-                <div ref={ref1}>
-                  <div className="text-3xl md:text-4xl font-bold" style={{ color: 'var(--accent)', fontFamily: 'var(--font-display)' }}>
-                    {started1 ? count1 : 0}{cfg.stats[0].suffix}
-                  </div>
-                  <div className="text-sm mt-1" style={{ color: 'var(--ink-muted)' }}>{cfg.stats[0].label}</div>
-                </div>
-                <div ref={ref2}>
-                  <div className="text-3xl md:text-4xl font-bold" style={{ color: 'var(--accent)', fontFamily: 'var(--font-display)' }}>
-                    {started2 ? count2 : 0}{cfg.stats[1].suffix}
-                  </div>
-                  <div className="text-sm mt-1" style={{ color: 'var(--ink-muted)' }}>{cfg.stats[1].label}</div>
-                </div>
-                <div ref={ref3}>
-                  <div className="text-3xl md:text-4xl font-bold" style={{ color: 'var(--accent)', fontFamily: 'var(--font-display)' }}>
-                    {started3 ? count3 : 0}{cfg.stats[2].suffix}
-                  </div>
-                  <div className="text-sm mt-1" style={{ color: 'var(--ink-muted)' }}>{cfg.stats[2].label}</div>
-                </div>
-              </div>
+          <motion.p variants={fadeUp} className="text-zinc-600 leading-relaxed mt-6">
+            Tudo começou em 2014, quando o Chef Marco trouxe as receitas de sua avó diretamente de Nápoles para o coração de São Paulo. Desde então, o La Napoli se dedica a servir a verdadeira culinária italiana com ingredientes frescos e muito amor.
+          </motion.p>
+          <motion.p variants={fadeUp} className="text-zinc-600 leading-relaxed mt-4">
+            Cada prato é preparado artesanalmente, desde a massa do nosso pão até o molho secreto que leva três gerações de aperfeiçoamento.
+          </motion.p>
 
-              <motion.a
-                href="#reservation"
-                className="inline-flex items-center gap-2 mt-10 px-6 py-3 rounded-full text-sm font-semibold text-white no-underline"
-                style={{ background: 'var(--accent)' }}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                Conheça a Equipe <ArrowRight size={16} />
-              </motion.a>
-            </div>
-          </ScrollReveal>
-        </div>
+          {/* Stats */}
+          <motion.div variants={fadeUp} className="flex flex-wrap gap-x-10 gap-y-4 mt-10 pt-8 border-t border-zinc-100">
+            {STATS.map((s) => (
+              <StatItem key={s.label} {...s} />
+            ))}
+          </motion.div>
+
+          <motion.div variants={fadeUp} className="mt-8">
+            <a href="#gallery" className="inline-flex items-center gap-2 text-brand-primary font-semibold hover:underline group">
+              Conhecer Nossa Equipe
+              <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+            </a>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );

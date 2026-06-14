@@ -1,112 +1,142 @@
-import { motion } from 'framer-motion';
+import { MapPin, Clock, Phone, MessageCircle, Navigation } from 'lucide-react';
 import { ScrollReveal } from '../shared/ScrollReveal';
-import { SectionHeader } from '../shared/SectionHeader';
-import { MapPin, Clock, Phone, Mail } from '../shared/Icons';
 import type { BusinessConfig } from '../../types';
 
+const WEEKDAYS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+
+function getTodayIndex(): number {
+  return new Date().getDay();
+}
+
+function getCurrentDayLabel(): string | null {
+  const day = getTodayIndex();
+  const label = WEEKDAYS[day];
+  // Map our hours day strings
+  if (label === 'segunda' || label === 'terça' || label === 'quarta' || label === 'quinta' || label === 'sexta') return 'Seg–Sex';
+  if (label === 'sábado') return 'Sáb–Dom';
+  if (label === 'domingo') return 'Sáb–Dom';
+  return null;
+}
+
 export function Location({ cfg }: { cfg: BusinessConfig }) {
-  const todayKey = new Date().toLocaleDateString('en-US', { weekday: 'short' });
+  const todayLabel = getCurrentDayLabel();
 
   return (
-    <section id="location" className="py-20 md:py-28" style={{ background: 'var(--bg)' }}>
-      <div className="max-w-7xl mx-auto px-6">
-        <SectionHeader overline="Visite-Nos" title="Encontre a Bella Napoli" subtitle="Estamos no coração da Little Italy, esperando para recebê-lo." />
+    <section id="location" className="py-24">
+      <div className="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-stretch">
+        {/* Map */}
+        <ScrollReveal variant="slideInLeft" className="relative rounded-2xl overflow-hidden min-h-[400px] lg:h-full">
+          <iframe
+            title="Localização La Napoli"
+            src={`https://maps.google.com/maps?q=${encodeURIComponent(cfg.address)}&output=embed`}
+            className="w-full h-full min-h-[400px] border-0"
+            loading="lazy"
+            allowFullScreen
+          />
+          <div className="absolute top-4 left-4 bg-white rounded-full shadow-lg px-4 py-2 text-sm font-medium text-zinc-700">
+            📍 Estamos aqui!
+          </div>
+        </ScrollReveal>
 
-        <div className="flex flex-col md:flex-row gap-10 md:gap-16">
-          {/* Map */}
-          <ScrollReveal direction="left" className="flex-1">
-            <div className="rounded-2xl overflow-hidden shadow-lg h-full min-h-[300px]" style={{ border: '1px solid var(--border)' }}>
-              <iframe
-                src="https://www.openstreetmap.org/export/embed.html?bbox=-74.003,40.718,-73.997,40.722&layer=mapnik&marker=40.720,-74.000"
-                width="100%"
-                height="100%"
-                style={{ border: 0, display: 'block', minHeight: '360px' }}
-                allowFullScreen
-                loading="lazy"
-                title="Location"
-              />
-            </div>
-          </ScrollReveal>
+        {/* Info */}
+        <ScrollReveal variant="slideInRight" className="flex flex-col gap-4">
+          <span className="text-brand-primary text-sm font-semibold tracking-[0.2em] uppercase">Como Nos Encontrar</span>
+          <h2 className="font-display text-4xl md:text-5xl font-bold text-zinc-900 leading-tight">Venha Nos Visitar</h2>
 
-          {/* Info */}
-          <ScrollReveal direction="right" className="flex-1">
-            <div className="space-y-6">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold" style={{ background: '#16a34a15', color: '#16a34a' }}>
-                <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                Open Now
-              </div>
-
-              {/* Address */}
-              <div className="flex items-start gap-3">
-                <div className="mt-1" style={{ color: 'var(--accent)' }}><MapPin size={18} /></div>
-                <div>
-                  <p className="font-semibold text-sm" style={{ color: 'var(--ink)' }}>Address</p>
-                  <p className="text-sm mt-0.5" style={{ color: 'var(--ink-muted)' }}>{cfg.address}</p>
-                </div>
-              </div>
-
-              <div style={{ borderTop: '1px solid var(--border)' }} />
-
-              {/* Hours */}
-              <div className="flex items-start gap-3">
-                <div className="mt-1" style={{ color: 'var(--accent)' }}><Clock size={18} /></div>
-                <div className="flex-1">
-                  <p className="font-semibold text-sm mb-2" style={{ color: 'var(--ink)' }}>Hours</p>
-                  {cfg.hours.map((h, i) => {
-                    const isToday = h.day.startsWith(todayKey);
-                    return (
-                      <div key={i} className="flex justify-between text-sm py-1.5" style={{
-                        color: isToday ? 'var(--accent)' : 'var(--ink-muted)',
-                        fontWeight: isToday ? 600 : 400,
-                      }}>
-                        <span>{h.day}</span>
-                        <span>{h.hours}</span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div style={{ borderTop: '1px solid var(--border)' }} />
-
-              {/* Contact */}
-              <div className="flex items-start gap-3">
-                <div className="mt-1" style={{ color: 'var(--accent)' }}><Phone size={18} /></div>
-                <div>
-                  <p className="font-semibold text-sm" style={{ color: 'var(--ink)' }}>Phone</p>
-                  <a href={`tel:${cfg.phone}`} className="text-sm no-underline transition-opacity hover:opacity-70" style={{ color: 'var(--ink-muted)' }}>{cfg.phone}</a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <div className="mt-1" style={{ color: 'var(--accent)' }}><Mail size={18} /></div>
-                <div>
-                  <p className="font-semibold text-sm" style={{ color: 'var(--ink)' }}>Email</p>
-                  <a href={`mailto:${cfg.email}`} className="text-sm no-underline transition-opacity hover:opacity-70" style={{ color: 'var(--ink-muted)' }}>{cfg.email}</a>
-                </div>
-              </div>
-
-              <div style={{ borderTop: '1px solid var(--border)' }} />
-
+          {/* Address Card */}
+          <div className="bg-white border border-zinc-100 rounded-2xl p-5 hover:shadow-md transition-shadow">
+            <div className="flex items-start gap-3">
+              <MapPin size={20} className="text-brand-primary mt-0.5 flex-shrink-0" />
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider mb-1.5" style={{ color: 'var(--ink-muted)' }}>Getting Here</p>
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--ink-muted)' }}>{cfg.parkingInfo}</p>
+                <p className="text-zinc-900 font-medium">{cfg.address}</p>
+                <a
+                  href={cfg.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-brand-primary text-sm hover:underline mt-1 inline-block"
+                >
+                  Ver no Google Maps →
+                </a>
               </div>
-
-              <motion.a
-                href={cfg.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white no-underline mt-2"
-                style={{ background: 'var(--accent)' }}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <MapPin size={16} /> Get Directions
-              </motion.a>
             </div>
-          </ScrollReveal>
-        </div>
+          </div>
+
+          {/* Hours Card */}
+          <div className="bg-white border border-zinc-100 rounded-2xl p-5 hover:shadow-md transition-shadow">
+            <div className="flex items-center gap-2 mb-4">
+              <Clock size={18} className="text-brand-primary" />
+              <span className="font-semibold text-zinc-900">Horários de Funcionamento</span>
+            </div>
+            <div className="space-y-2">
+              {cfg.hours.map((h) => {
+                const isToday = h.day === todayLabel;
+                return (
+                  <div
+                    key={h.day}
+                    className={`flex items-center justify-between py-1.5 px-3 rounded-lg ${
+                      isToday ? 'bg-brand-primary/10 font-medium' : ''
+                    }`}
+                  >
+                    <span className={`text-sm ${isToday ? 'text-brand-primary' : 'text-zinc-600'}`}>
+                      {h.day}
+                    </span>
+                    <span className={`text-sm ${isToday ? 'text-brand-primary' : 'text-zinc-700'}`}>
+                      {h.hours}
+                    </span>
+                    {isToday && (
+                      <span className="ml-2 flex items-center gap-1 text-[10px] font-semibold text-green-600 bg-green-50 rounded-full px-2 py-0.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse-dot" />
+                        Aberto Agora
+                      </span>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Contact Row */}
+          <div className="grid grid-cols-2 gap-3">
+            <a
+              href={`tel:${cfg.phone}`}
+              className="flex items-center gap-3 bg-white border border-zinc-100 rounded-2xl p-4 hover:bg-brand-primary/5 transition-colors"
+            >
+              <Phone size={20} className="text-brand-primary flex-shrink-0" />
+              <div>
+                <p className="text-xs text-zinc-500">Ligue agora</p>
+                <p className="text-sm font-semibold text-zinc-900">{cfg.phone}</p>
+              </div>
+            </a>
+            <a
+              href={`https://wa.me/${cfg.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 bg-white border border-zinc-100 rounded-2xl p-4 hover:bg-brand-primary/5 transition-colors"
+            >
+              <MessageCircle size={20} className="text-green-500 flex-shrink-0" />
+              <div>
+                <p className="text-xs text-zinc-500">WhatsApp</p>
+                <p className="text-sm font-semibold text-zinc-900">{cfg.phone}</p>
+              </div>
+            </a>
+          </div>
+
+          {/* CTA */}
+          <a
+            href={cfg.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-2 bg-brand-primary text-white font-semibold rounded-xl h-12 hover:bg-brand-primary/90 transition-all duration-300 hover:shadow-lg hover:shadow-brand-primary/30"
+          >
+            <Navigation size={18} />
+            Abrir no Google Maps
+          </a>
+
+          {/* Parking */}
+          <p className="text-sm text-zinc-500 flex items-center gap-2">
+            <span className="text-base">🅿️</span> {cfg.parkingInfo}
+          </p>
+        </ScrollReveal>
       </div>
     </section>
   );
